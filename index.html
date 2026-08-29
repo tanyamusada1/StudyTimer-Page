@@ -1,0 +1,192 @@
+<DOCTYPE html>
+  <html>
+    <head>
+      <title>StudyTimer</title>
+
+      <style>
+        body{
+          margin:0;
+          font-family:Arial;
+          background:#f51eb;
+          color:#444;
+        }
+
+        header{
+          background:white;
+          padding:20px 10%;
+          display:flex;
+          justify-content:space-between;
+        }
+
+        nav a{
+          margin-left:15px;
+          color:#555;
+          text-decoratiom:none;
+        }
+
+        .container{
+          width:80%;
+          max-width:900px;
+          margin:40px auto;
+        }
+
+        .welcome{
+          text-align:center;
+        }
+
+        .welcome h1{
+          color:#4d604d;
+        }
+
+        .cards{
+          display:flex;
+          gap:20px;
+        }
+
+        .card{
+          background:white;
+          padding:25px;
+          flex:1;
+          margin-top:20px;
+        }
+
+        .timer{
+          font-size:60px;
+          margin:25px;
+          color:#4d604d;
+        }
+
+        button{
+          padding:10px 15px;
+          border:0;
+          border-radius:20px;
+          background:#7fa27f;
+          color:white;
+          cursor:pointer;
+        }
+
+        .task{
+          margin:15px 0;
+        }
+
+        .progress{
+          background:#ddd;
+          height:12px;
+          border-radius:10px;
+        }
+
+        .bar{
+          background:#7fa27f;
+          width:60%;
+          height:12px;
+          border-radius:10px;
+        }
+
+        .qoute{
+          text-align:center;
+          margin:35px;
+          color:#777;
+        }
+
+        2media(max-width;600px){
+          .cards{display:block}
+          nav{display:none}
+        }
+      </style>
+    </head>
+
+    <body>
+      <header>
+      <h2>StudyTimer</h2>
+
+      <nav>
+        <a href="#">Home</a>
+        <a href="#">Timer</a>
+        <a href="#">Tasks</a>
+        <a href="#">About</a>
+      </nav>
+        </header>
+      <div class="container">
+
+        <div class="welcome">
+          <h1>Welcome to StudyTimer</h1>
+          <p>stay focused, study smarter, reach your goals.</p>
+        </div>
+
+        <div class="cards">
+
+          <div class="card timer-card">
+            <h2>Focus TImer</h2>
+            <p>Pomodoro Session</p>
+
+            <div id="timer">25:00</div>
+
+            <button onclick="start()">
+START</button>
+            <button onclick="reset"()">
+RESET</button>
+          </div>
+
+          <div class="card">
+            <h2>Today's Tasks</h2>
+
+            <div class="task">
+Mathematics</div>
+            <div class="task"> English</div>
+            <div class="task"> Science</div>
+            <div class="task"> Review</div>
+Notes</div>
+        </div>
+
+      </div>
+
+      <div class="card">
+        <h2>Today's study Goal</h2>
+        <p>Study for 5 hours today</p>
+
+        <div class="progress">
+          <div class="bar"></div>
+        </div>
+
+        <p>3 / 5 hours completed</p>
+      </div>
+
+      <div class="quote">
+        <h2>"Small progress is still progress."</h2>
+        <p>Keep going!</p>
+      </div>
+
+    </div>
+
+      <script>
+        let time = 1500;
+        let timer = null;
+
+        function uodateDisplay() {
+          let m = Math.floor(time / 60);
+          let s = time % 60;
+          document.getElementaryById("timer").innerHTML=m+":"+ (s < 10 ? "0" : "") + s;
+        }
+        function start() {
+          if (timer !== null) return;
+
+          timer = setInterval(() => {
+            if (time > 0) {
+              time--;
+              updateDisplay();
+            }else{
+              clearInterval(timer);
+              timer = null;
+            }
+          }, 1000);
+        }
+
+        function reset() {
+          clearInterval(timer);
+          timer = null;
+          time = 1500;
+          updateDisplay();
+        }
+      </script>
+    </body>
+  </html>
